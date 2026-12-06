@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Inicio · Estudiante · TeamSync 360{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <a class="brand brand-dark" href="{% url 'inicio_estudiante' %}">
+            <span class="brand-mark">T</span><span>TeamSync <strong>360</strong></span>
+        </a>
+        <div class="sidebar-role">ESPACIO DEL ESTUDIANTE</div>
+        <nav class="side-nav">
+            <a class="nav-link active" href="{% url 'inicio_estudiante' %}"><span class="nav-icon">⌂</span> Inicio</a>
+            <a class="nav-link" href="#"><span class="nav-icon">▤</span> Mis cursos</a>
+            <a class="nav-link" href="#"><span class="nav-icon">◎</span> Mi equipo</a>
+            <a class="nav-link" href="#"><span class="nav-icon">✓</span> Tareas</a>
+            <a class="nav-link" href="#"><span class="nav-icon">◉</span> Mi perfil</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="help-card"><strong>¿Necesitas ayuda?</strong><p>Consulta la guía de uso de TeamSync 360.</p><a href="#">Ver guía →</a></div>
+            <form method="post" action="{% url 'web_logout' %}">
+                {% csrf_token %}
+                <button class="logout-button" type="submit"><span>↪</span> Cerrar sesión</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="mobile-brand"><span class="brand-mark">T</span> TeamSync 360</div>
+            <div class="breadcrumb">Espacio del estudiante <span>/</span> Inicio</div>
+            <div class="user-chip">
+                <div class="avatar avatar-blue">{{ request.user.nombres|slice:":1"|upper }}</div>
+                <div><strong>{{ request.user.nombres }}</strong><small>Estudiante</small></div>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <div class="welcome-row">
+                <div>
+                    <span class="eyebrow">TU ESPACIO ACADÉMICO</span>
+                    <h1>¡Hola, {{ request.user.nombres }}!</h1>
+                    <p class="muted">Organiza tus cursos, coordina con tu equipo y mantén tus tareas al día.</p>
+                </div>
+                <div class="date-pill">◷ &nbsp; Ciclo académico · 2026</div>
+            </div>
+
+            <div class="student-hero">
+                <div>
+                    <span class="hero-kicker">AVANZA EN EQUIPO</span>
+                    <h2>Aprender también<br>es colaborar.</h2>
+                    <p>Encuentra una mejor forma de organizar tus proyectos y fortalecer tus habilidades.</p>
+                    <a class="button button-white" href="#">Explorar mis cursos <span>→</span></a>
+                </div>
+                <div class="hero-graphic" aria-hidden="true">
+                    <div class="hero-circle circle-one"></div><div class="hero-circle circle-two"></div>
+                    <div class="hero-circle circle-three"></div>
+                    <div class="hero-center">360</div>
+                </div>
+            </div>
+
+            <div class="section-heading"><div><h2>Tu resumen</h2><p class="muted">Una vista rápida de tu actividad.</p></div></div>
+            <div class="stats-grid stats-grid-student">
+                <article class="stat-card"><div class="stat-icon stat-blue">▤</div><span class="stat-label">Cursos activos</span><strong>3</strong><small>Este ciclo</small></article>
+                <article class="stat-card"><div class="stat-icon stat-teal">◎</div><span class="stat-label">Equipo actual</span><strong>Delta</strong><small>4 integrantes</small></article>
+                <article class="stat-card"><div class="stat-icon stat-coral">✓</div><span class="stat-label">Tareas pendientes</span><strong>3</strong><small>Por completar</small></article>
+            </div>
+
+            <div class="content-grid">
+                <section class="panel">
+                    <div class="panel-heading"><div><h2>Mis cursos</h2><p class="muted">Continúa donde lo dejaste.</p></div><a href="#" class="text-link">Ver todos →</a></div>
+                    <div class="course-list">
+                        {% for curso in cursos %}
+                        <article class="course-row">
+                            <div class="course-symbol course-{{ curso.color }}">{{ curso.nombre|slice:":1" }}</div>
+                            <div class="course-info"><strong>{{ curso.nombre }}</strong><small>{{ curso.codigo }} · {{ curso.estado }}</small><div class="progress-track"><span class="progress-{{ curso.color }}" style="width:{{ curso.progreso }}%"></span></div></div>
+                            <strong class="progress-number">{{ curso.progreso }}%</strong>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading"><div><h2>Próximas tareas</h2><p class="muted">No pierdas de vista tus entregas.</p></div><a href="#" class="text-link">Ver todas →</a></div>
+                    <div class="task-list">
+                        {% for tarea in tareas_pendientes %}
+                        <article class="task-row"><span class="task-check"></span><div><strong>{{ tarea.titulo }}</strong><small>{{ tarea.curso }}</small></div><span class="task-date">{{ tarea.fecha }}</span></article>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+            <p class="demo-disclaimer">TeamSync360 - 2026.</p>
+        </section>
+    </main>
+</div>
+{% endblock %}

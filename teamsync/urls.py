@@ -32,6 +32,7 @@ router.register(r'usuarios', views_login.UsuarioViewSet, basename='usuario')
 router.register(r'groups', views_login.GroupViewSet, basename='grupo')
 
 urlpatterns = [
+    path('', include("login.urls_web")),
     path('api/', include(router.urls)),
     path('admin/', admin.site.urls),
     path('login-auth/', include('rest_framework.urls', namespace='rest_framework')),
@@ -54,6 +55,7 @@ urlpatterns = [
     # Consultar roles y permisos del usuario autenticado
     path('api/usuarios/me/roles/', views_login.MisRolesView.as_view(), name='my-roles'),
     path('api/usuarios/me/permisos/', views_login.MisPermissionsView.as_view(), name='my-permissions'),
+
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)    

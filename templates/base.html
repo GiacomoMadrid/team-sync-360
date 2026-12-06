@@ -1,0 +1,15 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0C1B30">
+    <title>{% block title %}TeamSync 360{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/teamsync.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}app-body{% endblock %}">
+    {% block content %}{% endblock %}
+</body>
+</html>

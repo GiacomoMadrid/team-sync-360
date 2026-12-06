@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Inicio · Docente · TeamSync 360{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <a class="brand brand-dark" href="{% url 'inicio_docente' %}">
+            <span class="brand-mark">T</span><span>TeamSync <strong>360</strong></span>
+        </a>
+        <div class="sidebar-role">ESPACIO DEL DOCENTE</div>
+        <nav class="side-nav">
+            <a class="nav-link active" href="{% url 'inicio_docente' %}"><span class="nav-icon">⌂</span> Inicio</a>
+            <a class="nav-link" href="#"><span class="nav-icon">▤</span> Mis cursos</a>
+            <a class="nav-link" href="#"><span class="nav-icon">▥</span> Diagnósticos</a>
+            <a class="nav-link" href="#"><span class="nav-icon">✧</span> Recomendaciones</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="help-card"><strong>Centro de ayuda</strong><p>Revisa cómo interpretar los resultados y sugerencias.</p><a href="#">Ver guía →</a></div>
+            <form method="post" action="{% url 'web_logout' %}">
+                {% csrf_token %}
+                <button class="logout-button" type="submit"><span>↪</span> Cerrar sesión</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="mobile-brand"><span class="brand-mark">T</span> TeamSync 360</div>
+            <div class="breadcrumb">Espacio del docente <span>/</span> Inicio</div>
+            <div class="user-chip">
+                <div class="avatar avatar-teal">{{ request.user.nombres|slice:":1"|upper }}</div>
+                <div><strong>{{ request.user.nombres }}</strong><small>Docente</small></div>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <div class="welcome-row">
+                <div>
+                    <span class="eyebrow">PANEL DOCENTE</span>
+                    <h1>Bienvenido, {{ request.user.nombres }}</h1>
+                    <p class="muted">Observa el avance de tus cursos e identifica temas que podrían necesitar refuerzo.</p>
+                </div>
+                <div class="date-pill">◷ &nbsp; Ciclo académico · 2026</div>
+            </div>
+
+            <div class="teacher-hero">
+                <div>
+                    <span class="hero-kicker">INFORMACIÓN PARA DECIDIR</span>
+                    <h2>Diagnosticar para<br>orientar mejor.</h2>
+                    <p>Consulta resultados por tema y revisa sugerencias de refuerzo. La decisión final siempre es tuya.</p>
+                    <a class="button button-white" href="#">Revisar diagnósticos <span>→</span></a>
+                </div>
+                <div class="teacher-hero-mark"><span>TS</span><strong>360</strong><small>DOCENTE</small></div>
+            </div>
+
+            <div class="section-heading"><div><h2>Resumen general</h2><p class="muted">Actividad demostrativa de tus cursos.</p></div></div>
+            <div class="stats-grid">
+                <article class="stat-card"><div class="stat-icon stat-blue">▤</div><span class="stat-label">Cursos activos</span><strong>{{ resumen.cursos }}</strong><small>Asignados a tu panel</small></article>
+                <article class="stat-card"><div class="stat-icon stat-teal">♙</div><span class="stat-label">Estudiantes</span><strong>{{ resumen.estudiantes }}</strong><small>En los cursos mostrados</small></article>
+                <article class="stat-card"><div class="stat-icon stat-blue">▥</div><span class="stat-label">Diagnósticos</span><strong>{{ resumen.diagnosticos }}</strong><small>Con datos de los estudiantes</small></article>
+                <article class="stat-card"><div class="stat-icon stat-coral">!</div><span class="stat-label">Temas por revisar</span><strong>{{ resumen.alertas }}</strong><small>Según resultados</small></article>
+            </div>
+
+            <div class="content-grid teacher-grid">
+                <section class="panel">
+                    <div class="panel-heading"><div><h2>Mis cursos</h2><p class="muted">Resumen de participación.</p></div><a href="#" class="text-link">Ver todos →</a></div>
+                    <div class="teacher-course-list">
+                        {% for curso in cursos %}
+                        <article class="teacher-course">
+                            <div class="teacher-course-top"><div><strong>{{ curso.nombre }}</strong><small>{{ curso.codigo }} · {{ curso.estudiantes }} estudiantes</small></div><span class="participation">{{ curso.participacion }}%</span></div>
+                            <div class="progress-track"><span class="progress-teal" style="width:{{ curso.participacion }}%"></span></div>
+                            <small class="course-attention">{{ curso.atencion }}</small>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading"><div><h2>Resultados por tema</h2><p class="muted">Porcentaje de respuestas correctas.</p></div><span class="mini-tag">Física I</span></div>
+                    <div class="topic-list">
+                        {% for tema in temas %}
+                        <article class="topic-row">
+                            <div class="topic-top"><strong>{{ tema.nombre }}</strong><strong>{{ tema.porcentaje }}%</strong></div>
+                            <div class="progress-track"><span class="progress-{{ tema.color }}" style="width:{{ tema.porcentaje }}%"></span></div>
+                            <small class="topic-state state-{{ tema.color }}">{{ tema.estado }}</small>
+                        </article>
+                        {% endfor %}
+                    </div>
+                    <div class="recommendation-note"><span>✧</span><div><strong>Sugerencia de refuerzo</strong><p>Revisar vectores y lectura de gráficas con ejercicios guiados.</p></div></div>
+                </section>
+            </div>
+            <p class="demo-disclaimer">TeamSync360 - 2026</p>
+        </section>
+    </main>
+</div>
+{% endblock %}
