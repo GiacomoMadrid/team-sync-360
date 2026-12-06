@@ -52,8 +52,9 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     apellido_m = models.CharField("Apellido materno", max_length = 200, blank = True, null = True)
     numero_celular = models.CharField("Celular", max_length = 20, blank = True, null = True)    
     usuario_administrador = models.BooleanField(default=False)
-    usuario_activo = models.BooleanField(default=False)
+    usuario_activo = models.BooleanField(default=True)
     fecha_registro = models.DateTimeField(auto_now_add=True, verbose_name = "Fecha de Registro")
+    es_docente = models.BooleanField(default=False)
 
     objects = UsuarioManager()
 

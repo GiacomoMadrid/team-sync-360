@@ -34,6 +34,7 @@ class UsuarioPerfilSelfSerializer(serializers.ModelSerializer):
             'usuario_activo', 
             'fecha_registro', 
             'last_login',
+            'es_docente',
             'groups',             # Evita que cambie sus grupos
             'user_permissions'    # Evita que cambie sus permisos individuales
         ]
@@ -48,29 +49,29 @@ class GroupSerializer(serializers.ModelSerializer):
 
 
 class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(
+        write_only=True,
+        min_length=8
+    )
+
     class Meta:
         model = Usuario
         fields = (
             "email",
             "nombres",
             "apellido_p",
-            "apellido_m"
+            "apellido_m",
+            "password"
         )
 
     def create(self, validated_data):
-        user = Usuario(
-            email=validated_data["email"],
-            nombres=validated_data["nombres"],
-            apellido_p=validated_data["apellido_p"],
-            apellido_m=validated_data["apellido_m"],
-            usuario_activo=True,
+        password = validated_data.pop("password")
+
+        return Usuario.objects.create_user(
+            **validated_data,
+            password=password
         )
-
-        user.set_unusable_password()
-        user.save()
-
-        return user
-    
+     
 
 class ActivationSerializer(serializers.Serializer):
     uid = serializers.CharField()
