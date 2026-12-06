@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TeamSync 360 · Equipos mejor formados{% endblock %}
+{% block body_class %}landing-body{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/landing-registro.css' %}">
+{% endblock %}
+{% block content %}
+<header class="site-header">
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a class="brand brand-dark" href="{% url 'landing' %}">
+            <span class="brand-mark">T</span>
+            <span>TeamSync <strong>360</strong></span>
+        </a>
+        <div class="nav-actions">
+            {% if request.user.is_authenticated %}
+                <a class="button button-primary" href="{% if request.user.es_docente %}{% url 'inicio_docente' %}{% else %}{% url 'inicio_estudiante' %}{% endif %}">Ir a mi panel <span>→</span></a>
+            {% else %}
+                <a class="nav-login" href="{% url 'web_login' %}">Iniciar sesión</a>
+                <a class="button button-primary" href="{% url 'web_registro' %}">Registrarse <span>→</span></a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="landing-hero">
+        <div class="hero-copy">
+            <span class="eyebrow">PLATAFORMA DE COLABORACIÓN Y APOYO ACADÉMICO</span>
+            <h1>Equipos mejor formados.<br><span>Enseñanza mejor orientada.</span></h1>
+            <p class="hero-description">
+                Una experiencia que conecta a estudiantes y docentes para organizar el trabajo en equipo,
+                dar seguimiento a las tareas y reconocer qué temas necesitan mayor atención.
+            </p>
+            <div class="hero-actions">
+                <a class="button button-primary button-large" href="{% url 'web_registro' %}">Comenzar ahora <span>→</span></a>
+                <a class="button button-outline button-large" href="#como-funciona">Conocer la plataforma</a>
+            </div>
+            <div class="hero-footnote">
+                <span class="footnote-dot"></span>
+                Recomendaciones comprensibles, datos mínimos y decisiones humanas.
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Ilustración conceptual de colaboración entre estudiantes y docentes">
+            <div class="visual-glow"></div>
+            <div class="visual-orbit orbit-a"></div>
+            <div class="visual-orbit orbit-b"></div>
+            <div class="visual-card visual-card-top">
+                <span class="visual-card-icon">✦</span>
+                <div><strong>Equipos sugeridos</strong><small>Fortalezas complementarias</small></div>
+                <span class="visual-status">●</span>
+            </div>
+            <div class="visual-center">
+                <span class="brand-mark brand-mark-large">T</span>
+                <strong>TeamSync <span>360</span></strong>
+                <small>COLABORACIÓN + APRENDIZAJE</small>
+            </div>
+            <div class="visual-card visual-card-bottom">
+                <div class="mini-bars"><i></i><i></i><i></i><i></i></div>
+                <div><strong>Seguimiento por temas</strong><small>Información para orientar la enseñanza</small></div>
+            </div>
+            <span class="visual-tag tag-student">ESTUDIANTE</span>
+            <span class="visual-tag tag-teacher">DOCENTE</span>
+        </div>
+    </section>
+
+    <section class="landing-trust">
+        <span>UNA PLATAFORMA</span><i></i><span>DOS EXPERIENCIAS COORDINADAS</span><i></i><span>UN OBJETIVO COMPARTIDO</span>
+    </section>
+
+    <section class="landing-section" id="como-funciona">
+        <div class="section-heading">
+            <span class="eyebrow">¿CÓMO AYUDA TEAMSYNC 360?</span>
+            <h2>Todo el trabajo académico, <span>mejor conectado.</span></h2>
+            <p>Herramientas pensadas para facilitar la colaboración y apoyar el seguimiento del aprendizaje.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon feature-blue">◎</div>
+                <span class="feature-number">01 / ESTUDIANTES</span>
+                <h3>Equipos con mejores criterios</h3>
+                <p>Considera habilidades declaradas y disponibilidad para mostrar propuestas de equipo comprensibles y ajustables.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon feature-teal">✓</div>
+                <span class="feature-number">02 / ORGANIZACIÓN</span>
+                <h3>Tareas y responsabilidades claras</h3>
+                <p>Centraliza tareas, responsables y fechas para que el equipo pueda visualizar su avance.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon feature-coral">⌁</div>
+                <span class="feature-number">03 / DOCENTES</span>
+                <h3>Atención a las dificultades por tema</h3>
+                <p>Presenta resultados agregados de diagnósticos para orientar actividades de refuerzo y seguimiento.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="landing-dual">
+        <div class="dual-copy">
+            <span class="eyebrow eyebrow-light">DOS ROLES, UNA EXPERIENCIA</span>
+            <h2>Colaboración para estudiantes. Información para docentes.</h2>
+            <p>TeamSync 360 acompaña el trabajo académico sin reemplazar la autonomía del estudiante ni el criterio pedagógico del docente.</p>
+            <a class="text-link text-link-light" href="{% url 'web_registro' %}">Crea tu cuenta <span>→</span></a>
+        </div>
+        <div class="dual-roles">
+            <div class="role-card">
+                <span class="role-symbol">01</span>
+                <div><strong>Estudiante</strong><p>Perfil, diagnóstico, sugerencias de equipo y seguimiento de tareas.</p></div>
+            </div>
+            <div class="role-card">
+                <span class="role-symbol">02</span>
+                <div><strong>Docente</strong><p>Resultados por tema, alertas de atención y propuestas de refuerzo.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-principle">
+        <div class="principle-mark">“</div>
+        <div>
+            <span class="eyebrow">UN PRINCIPIO CENTRAL</span>
+            <h2>La tecnología recomienda.<br><span>Las personas deciden.</span></h2>
+            <p>Las sugerencias son revisables y buscan apoyar decisiones informadas. La plataforma no etiqueta estudiantes ni sustituye la evaluación docente.</p>
+        </div>
+    </section>
+
+    <section class="landing-cta">
+        <span class="eyebrow eyebrow-light">EMPIEZA A CONECTAR MEJOR</span>
+        <h2>Construyamos mejores experiencias de aprendizaje.</h2>
+        <p>Regístrate para conocer la experiencia de TeamSync 360.</p>
+        <a class="button button-light button-large" href="{% url 'web_registro' %}">Crear una cuenta <span>→</span></a>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand brand-dark" href="{% url 'landing' %}">
+        <span class="brand-mark">T</span><span>TeamSync <strong>360</strong></span>
+    </a>
+    <p>UNMSM · Facultad de Ingeniería de Sistemas e Informática</p>
+    <span>© 2026 TeamSync 360 · Proyecto académico</span>
+</footer>
+{% endblock %}

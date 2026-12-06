@@ -1,19 +1,20 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Iniciar sesión · TeamSync 360{% endblock %}
 {% block body_class %}login-body{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/landing-registro.css' %}">
+{% endblock %}
 {% block content %}
 <main class="login-shell">
     <section class="login-brand">
-        <a class="brand brand-light" href="/">
-            <span class="brand-mark">T</span>
-            <span>TeamSync <strong>360</strong></span>
+        <a class="brand brand-light" href="{% url 'landing' %}">
+            <span class="brand-mark">T</span><span>TeamSync <strong>360</strong></span>
         </a>
-
         <div class="brand-message">
             <span class="eyebrow eyebrow-light">COLABORACIÓN Y APOYO ACADÉMICO</span>
             <h1>Equipos mejor formados.<br>Enseñanza mejor orientada.</h1>
             <p>Conectamos estudiantes y docentes para colaborar mejor y tomar decisiones con información clara.</p>
-
             <div class="role-orbit" aria-label="Estudiante, sistema y docente">
                 <div class="orbit-line orbit-line-one"></div>
                 <div class="orbit-line orbit-line-two"></div>
@@ -22,16 +23,15 @@
                 <div class="orbit-node orbit-teacher">DOCENTE</div>
             </div>
         </div>
-
         <p class="login-footer">UNMSM · FISI <span>·</span> PROYECTO ACADÉMICO</p>
     </section>
 
     <section class="login-panel">
         <div class="login-card">
             <div class="login-mobile-brand">
-                <span class="brand-mark">T</span>
-                <span>TeamSync <strong>360</strong></span>
+                <span class="brand-mark">T</span><span>TeamSync <strong>360</strong></span>
             </div>
+            <a class="back-link login-back-link" href="{% url 'landing' %}">← Volver al inicio</a>
             <span class="eyebrow">BIENVENIDO DE NUEVO</span>
             <h2>Inicia sesión</h2>
             <p class="muted">Ingresa tus credenciales para continuar.</p>
@@ -46,21 +46,21 @@
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ next }}">
                 <label for="email">Correo electrónico</label>
-                <input id="email" name="email" type="email" placeholder="usuario@unmsm.edu.pe"
+                <input id="email" name="email" type="email" placeholder="usuario@correo.com"
                        autocomplete="username" required autofocus>
-
-                <div class="password-label">
-                    <label for="password">Contraseña</label>
-                </div>
+                <div class="password-label"><label for="password">Contraseña</label></div>
                 <input id="password" name="password" type="password" placeholder="Ingresa tu contraseña"
                        autocomplete="current-password" required>
-
                 <button class="button button-primary button-wide" type="submit">Ingresar <span>→</span></button>
             </form>
 
             <div class="login-note">
                 <span class="note-icon">i</span>
                 <p>Accede con tu cuenta de estudiante o docente. Tu panel se mostrará según tu rol.</p>
+            </div>
+            <div class="login-register-prompt">
+                <p>¿Todavía no tienes cuenta?</p>
+                <a class="button button-outline button-wide" href="{% url 'web_registro' %}">Registrarse</a>
             </div>
             <p class="login-bottom">TeamSync 360 <span>·</span> Equipos y aprendizaje en colaboración</p>
         </div>

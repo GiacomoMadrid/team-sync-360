@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Crear cuenta · TeamSync 360{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/landing-registro.css' %}">
+{% endblock %}
+{% block content %}
+<main class="auth-shell">
+    <aside class="auth-aside">
+        <a class="brand brand-light" href="{% url 'landing' %}">
+            <span class="brand-mark">T</span><span>TeamSync <strong>360</strong></span>
+        </a>
+        <div class="auth-aside-content">
+            <span class="eyebrow eyebrow-light">ÚNETE A TEAMSYNC 360</span>
+            <h1>La colaboración empieza con una buena conexión.</h1>
+            <p>Crea tu cuenta para explorar una forma más organizada de trabajar en equipo y acompañar el aprendizaje.</p>
+            <div class="auth-aside-points">
+                <span><i>✓</i> Organiza tu experiencia académica</span>
+                <span><i>✓</i> Conecta colaboración y seguimiento</span>
+                <span><i>✓</i> Mantén el control de tus decisiones</span>
+            </div>
+        </div>
+        <span class="auth-aside-footer">UNMSM · FISI <i>·</i> PROYECTO ACADÉMICO</span>
+    </aside>
+
+    <section class="auth-content">
+        <div class="auth-card auth-card-register">
+            <a class="back-link" href="{% url 'landing' %}">← Volver al inicio</a>
+            <span class="eyebrow">CREA TU CUENTA</span>
+            <h2>Regístrate en TeamSync 360</h2>
+            <p class="auth-intro">Completa tus datos para crear una cuenta de estudiante.</p>
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <form method="post" class="register-form" novalidate>
+                {% csrf_token %}
+                <div class="register-grid">
+                    <div class="field-group field-full">
+                        <label for="{{ form.email.id_for_label }}">Correo electrónico</label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="field-group field-full">
+                        <label for="{{ form.nombres.id_for_label }}">Nombres</label>
+                        {{ form.nombres }}
+                        {% for error in form.nombres.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="field-group">
+                        <label for="{{ form.apellido_p.id_for_label }}">Apellido paterno</label>
+                        {{ form.apellido_p }}
+                        {% for error in form.apellido_p.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="field-group">
+                        <label for="{{ form.apellido_m.id_for_label }}">Apellido materno</label>
+                        {{ form.apellido_m }}
+                        {% for error in form.apellido_m.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="field-group">
+                        <label for="{{ form.password1.id_for_label }}">Contraseña</label>
+                        {{ form.password1 }}
+                        {% for error in form.password1.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="field-group">
+                        <label for="{{ form.password2.id_for_label }}">Confirmar contraseña</label>
+                        {{ form.password2 }}
+                        {% for error in form.password2.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                </div>
+
+                <div class="consent-row">
+                    {{ form.acepta_datos }}
+                    <label for="{{ form.acepta_datos.id_for_label }}">
+                        Acepto términos y condiciones sobre el tratamiento de datos.
+                    </label>
+                </div>
+                {% for error in form.acepta_datos.errors %}<small class="field-error consent-error">{{ error }}</small>{% endfor %}
+
+                <button class="button button-primary button-wide register-submit" type="submit">Crear cuenta <span>→</span></button>
+            </form>
+
+            <p class="auth-switch">¿Ya tienes una cuenta? <a href="{% url 'web_login' %}">Inicia sesión aquí</a>.</p>
+            <p class="auth-legal-note">El consentimiento es obligatorio para completar el registro.</p>
+        </div>
+    </section>
+</main>
+{% endblock %}
