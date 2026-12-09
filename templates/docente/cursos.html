@@ -1,0 +1,104 @@
+{% extends "docente/base_docente.html" %}
+
+{% block page_title %}Mis cursos{% endblock %}
+
+{% block teacher_content %}
+
+<div class="welcome-row">
+    <div>
+        <span class="eyebrow">GESTIÓN ACADÉMICA</span>
+        <h1>Mis cursos</h1>
+        <p class="muted">
+            Consulta tus cursos asignados y revisa la participación de tus estudiantes.
+        </p>
+    </div>
+    <div class="date-pill">◷ &nbsp; Ciclo académico · 2026</div>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-icon stat-blue">▤</div>
+        <span class="stat-label">Cursos asignados</span>
+        <strong>{{ resumen.total }}</strong>
+        <small>En tu panel docente</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-teal">♙</div>
+        <span class="stat-label">Estudiantes</span>
+        <strong>{{ resumen.estudiantes }}</strong>
+        <small>En todos tus cursos</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-blue">◷</div>
+        <span class="stat-label">Participación promedio</span>
+        <strong>{{ resumen.participacion }}%</strong>
+        <small>Participación demostrativa</small>
+    </article>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Listado de cursos</h2>
+        <p class="muted">Información general y seguimiento de cada curso.</p>
+    </div>
+    <span class="mini-tag">{{ cursos|length }} cursos</span>
+</div>
+
+<div class="teacher-course-cards">
+    {% for curso in cursos %}
+        <article class="panel teacher-course-card">
+            <div class="teacher-card-heading">
+                <div class="course-symbol course-symbol-{{ curso.color }}">▤</div>
+                <span class="mini-tag">{{ curso.seccion }}</span>
+            </div>
+
+            <span class="eyebrow">{{ curso.codigo }}</span>
+            <h2>{{ curso.nombre }}</h2>
+            <p class="muted">{{ curso.descripcion }}</p>
+
+            <div class="teacher-course-metrics">
+                <div>
+                    <strong>{{ curso.estudiantes }}</strong>
+                    <small>Estudiantes</small>
+                </div>
+                <div>
+                    <strong>{{ curso.temas }}</strong>
+                    <small>Temas</small>
+                </div>
+                <div>
+                    <strong>{{ curso.diagnosticos }}</strong>
+                    <small>Diagnósticos</small>
+                </div>
+            </div>
+
+            <div class="teacher-card-progress">
+                <div class="topic-top">
+                    <span>Participación</span>
+                    <strong>{{ curso.participacion }}%</strong>
+                </div>
+                <div class="progress-track">
+                    <span class="progress-teal"
+                          style="width:{{ curso.participacion }}%">
+                    </span>
+                </div>
+            </div>
+
+            <div class="course-attention">
+                <span class="attention-dot attention-{{ curso.color }}"></span>
+                {{ curso.atencion }}
+            </div>
+
+            <div class="teacher-card-footer">
+                <span>Avance del curso: {{ curso.progreso }}%</span>
+            </div>
+        </article>
+    {% empty %}
+        <div class="panel">
+            <p class="muted">No tienes cursos asignados actualmente.</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

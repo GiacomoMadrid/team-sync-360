@@ -1,0 +1,127 @@
+{% extends "docente/base_docente.html" %}
+
+{% block page_title %}Diagnósticos{% endblock %}
+
+{% block teacher_content %}
+
+<div class="welcome-row">
+    <div>
+        <span class="eyebrow">EVALUACIÓN FORMATIVA</span>
+        <h1>Diagnósticos</h1>
+        <p class="muted">
+            Identifica fortalezas y dificultades de aprendizaje a partir de resultados agrupados.
+        </p>
+    </div>
+    <div class="date-pill">◷ &nbsp; Ciclo académico · 2026</div>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-icon stat-blue">▥</div>
+        <span class="stat-label">Diagnósticos</span>
+        <strong>{{ resumen.total }}</strong>
+        <small>Evaluaciones demostrativas</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-teal">♙</div>
+        <span class="stat-label">Participantes</span>
+        <strong>{{ resumen.estudiantes }}</strong>
+        <small>En los cursos mostrados</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-blue">%</div>
+        <span class="stat-label">Promedio general</span>
+        <strong>{{ resumen.promedio }}%</strong>
+        <small>Respuestas correctas</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-coral">!</div>
+        <span class="stat-label">Temas por atender</span>
+        <strong>{{ resumen.atencion }}</strong>
+        <small>Requieren seguimiento</small>
+    </article>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Resultados por curso</h2>
+        <p class="muted">
+            Consulta el desempeño agregado en los diagnósticos disponibles.
+        </p>
+    </div>
+</div>
+
+<div class="diagnostic-course-list">
+    {% for curso in cursos %}
+        <section class="panel diagnostic-course">
+            <div class="diagnostic-course-header">
+                <div>
+                    <span class="eyebrow">{{ curso.codigo }}</span>
+                    <h2>{{ curso.nombre }}</h2>
+                    <p class="muted">{{ curso.diagnostico }} · {{ curso.fecha }}</p>
+                </div>
+
+                <span class="status-pill status-{{ curso.color }}">
+                    {{ curso.estado }}
+                </span>
+            </div>
+
+            <div class="diagnostic-summary">
+                <div>
+                    <strong>{{ curso.promedio }}%</strong>
+                    <small>Promedio de respuestas correctas</small>
+                </div>
+                <div>
+                    <strong>{{ curso.participantes }}/{{ curso.total_estudiantes }}</strong>
+                    <small>Participantes</small>
+                </div>
+            </div>
+
+            <div class="diagnostic-topics-heading">
+                <strong>Desempeño por tema</strong>
+                <span>{{ curso.temas|length }} temas evaluados</span>
+            </div>
+
+            <div class="topic-list">
+                {% for tema in curso.temas %}
+                    <article class="topic-row">
+                        <div class="topic-top">
+                            <strong>{{ tema.nombre }}</strong>
+                            <strong>{{ tema.porcentaje }}%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <span class="progress-{{ tema.color }}"
+                                  style="width:{{ tema.porcentaje }}%">
+                            </span>
+                        </div>
+
+                        <small class="topic-state state-{{ tema.color }}">
+                            {{ tema.estado }}
+                        </small>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% empty %}
+        <div class="panel">
+            <p class="muted">No hay diagnósticos disponibles.</p>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="recommendation-note diagnostic-privacy-note">
+    <span>ⓘ</span>
+    <div>
+        <strong>Privacidad y uso de resultados</strong>
+        <p>
+            Los resultados se presentan de forma agregada por curso y tema.
+            No representan calificaciones ni determinan el rendimiento individual de un estudiante.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

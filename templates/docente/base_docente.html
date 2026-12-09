@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/docente.css' %}">
+{% endblock %}
+
 {% block title %}{% block page_title %}Panel del docente{% endblock %} · TeamSync 360{% endblock %}
 {% block body_class %}app-body{% endblock %}
 
@@ -15,19 +20,22 @@
 
         <nav class="side-nav" aria-label="Navegación principal">
             <a class="nav-link {% if active == 'inicio' %}active{% endif %}"
-               href="{% url 'inicio_docente' %}">
+            href="{% url 'inicio_docente' %}">
                 <span class="nav-icon">⌂</span> Inicio
             </a>
 
-            <a class="nav-link {% if active == 'cursos' %}active{% endif %}" href="#">
+            <a class="nav-link {% if active == 'cursos' %}active{% endif %}"
+            href="{% url 'docente_cursos' %}">
                 <span class="nav-icon">▤</span> Mis cursos
             </a>
 
-            <a class="nav-link {% if active == 'diagnosticos' %}active{% endif %}" href="#">
+            <a class="nav-link {% if active == 'diagnosticos' %}active{% endif %}"
+            href="{% url 'docente_diagnosticos' %}">
                 <span class="nav-icon">▥</span> Diagnósticos
             </a>
 
-            <a class="nav-link {% if active == 'recomendaciones' %}active{% endif %}" href="#">
+            <a class="nav-link {% if active == 'recomendaciones' %}active{% endif %}"
+            href="{% url 'docente_recomendaciones' %}">
                 <span class="nav-icon">✧</span> Recomendaciones
             </a>
         </nav>

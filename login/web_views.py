@@ -269,3 +269,238 @@ def inicio_docente(request):
 def logout_web(request):
     logout(request)
     return redirect("web_login")
+
+
+@login_required(login_url="web_login")
+def cursos_docente(request):
+    if not request.user.es_docente:
+        return redirect("inicio_estudiante")
+
+    contexto = {
+        "active": "cursos",
+        "breadcrumb": "Mis cursos",
+
+        "resumen": {
+            "total": 3,
+            "estudiantes": 86,
+            "participacion": 84,
+        },
+
+        "cursos": [
+            {
+                "nombre": "Física I",
+                "codigo": "FIS-101",
+                "seccion": "Sección 2",
+                "estudiantes": 32,
+                "participacion": 84,
+                "progreso": 72,
+                "atencion": "Revisar vectores",
+                "color": "blue",
+                "descripcion": "Fundamentos de mecánica, vectores y representación gráfica.",
+                "temas": 8,
+                "diagnosticos": 2,
+            },
+            {
+                "nombre": "Matemática Básica",
+                "codigo": "MAT-100",
+                "seccion": "Sección 1",
+                "estudiantes": 28,
+                "participacion": 76,
+                "progreso": 65,
+                "atencion": "Revisar funciones",
+                "color": "teal",
+                "descripcion": "Operaciones, funciones y herramientas matemáticas.",
+                "temas": 6,
+                "diagnosticos": 1,
+            },
+            {
+                "nombre": "Introducción a la Programación",
+                "codigo": "INF-102",
+                "seccion": "Sección 3",
+                "estudiantes": 26,
+                "participacion": 91,
+                "progreso": 88,
+                "atencion": "Sin alertas destacadas",
+                "color": "coral",
+                "descripcion": "Resolución de problemas, algoritmos y fundamentos de programación.",
+                "temas": 10,
+                "diagnosticos": 2,
+            },
+        ],
+    }
+
+    return render(request, "docente/cursos.html", contexto)
+
+
+@login_required(login_url="web_login")
+def diagnosticos_docente(request):
+    if not request.user.es_docente:
+        return redirect("inicio_estudiante")
+
+    contexto = {
+        "active": "diagnosticos",
+        "breadcrumb": "Diagnósticos",
+
+        "resumen": {
+            "total": 5,
+            "estudiantes": 86,
+            "promedio": 68,
+            "atencion": 2,
+        },
+
+        "cursos": [
+            {
+                "nombre": "Física I",
+                "codigo": "FIS-101",
+                "diagnostico": "Diagnóstico inicial",
+                "fecha": "05 dic. 2026",
+                "participantes": 30,
+                "total_estudiantes": 32,
+                "promedio": 58,
+                "estado": "Requiere atención",
+                "color": "coral",
+                "temas": [
+                    {"nombre": "Gráficas", "porcentaje": 30, "estado": "Requiere atención", "color": "coral"},
+                    {"nombre": "Vectores", "porcentaje": 38, "estado": "Requiere atención", "color": "coral"},
+                    {"nombre": "Trigonometría", "porcentaje": 64, "estado": "En seguimiento", "color": "blue"},
+                    {"nombre": "Operaciones", "porcentaje": 86, "estado": "Buen resultado", "color": "teal"},
+                ],
+            },
+            {
+                "nombre": "Matemática Básica",
+                "codigo": "MAT-100",
+                "diagnostico": "Evaluación de conocimientos previos",
+                "fecha": "06 dic. 2026",
+                "participantes": 25,
+                "total_estudiantes": 28,
+                "promedio": 71,
+                "estado": "En seguimiento",
+                "color": "blue",
+                "temas": [
+                    {"nombre": "Funciones", "porcentaje": 48, "estado": "Requiere atención", "color": "coral"},
+                    {"nombre": "Operaciones básicas", "porcentaje": 82, "estado": "Buen resultado", "color": "teal"},
+                    {"nombre": "Ecuaciones", "porcentaje": 76, "estado": "Buen resultado", "color": "teal"},
+                ],
+            },
+            {
+                "nombre": "Introducción a la Programación",
+                "codigo": "INF-102",
+                "diagnostico": "Diagnóstico de fundamentos",
+                "fecha": "07 dic. 2026",
+                "participantes": 24,
+                "total_estudiantes": 26,
+                "promedio": 78,
+                "estado": "Buen resultado",
+                "color": "teal",
+                "temas": [
+                    {"nombre": "Algoritmos", "porcentaje": 82, "estado": "Buen resultado", "color": "teal"},
+                    {"nombre": "Condicionales", "porcentaje": 74, "estado": "En seguimiento", "color": "blue"},
+                    {"nombre": "Variables", "porcentaje": 88, "estado": "Buen resultado", "color": "teal"},
+                ],
+            },
+        ],
+    }
+
+    return render(request, "docente/diagnosticos.html", contexto)
+
+@login_required(login_url="web_login")
+def recomendaciones_docente(request):
+    if not request.user.es_docente:
+        return redirect("inicio_estudiante")
+
+    recomendaciones = [
+        {
+            "id": 1,
+            "curso": "Física I",
+            "codigo": "FIS-101",
+            "tema": "Vectores",
+            "nivel": "Prioridad alta",
+            "color": "coral",
+            "resultado": 38,
+            "titulo": "Reforzar la descomposición de vectores",
+            "descripcion": (
+                "Se observan dificultades en la representación gráfica "
+                "y descomposición de vectores."
+            ),
+            "actividad": (
+                "Desarrollar ejercicios guiados de representación en el plano "
+                "cartesiano y descomposición en componentes."
+            ),
+            "tipo": "Ejercicios guiados",
+            "duracion": "30–40 minutos",
+        },
+        {
+            "id": 2,
+            "curso": "Física I",
+            "codigo": "FIS-101",
+            "tema": "Gráficas",
+            "nivel": "Prioridad alta",
+            "color": "coral",
+            "resultado": 30,
+            "titulo": "Practicar la interpretación de gráficas",
+            "descripcion": (
+                "Los resultados sugieren dificultades para interpretar "
+                "la relación entre variables representadas gráficamente."
+            ),
+            "actividad": (
+                "Analizar gráficas de movimiento y resolver preguntas "
+                "sobre pendiente, variación y comportamiento."
+            ),
+            "tipo": "Análisis de casos",
+            "duracion": "25–35 minutos",
+        },
+        {
+            "id": 3,
+            "curso": "Matemática Básica",
+            "codigo": "MAT-100",
+            "tema": "Funciones",
+            "nivel": "Prioridad media",
+            "color": "blue",
+            "resultado": 48,
+            "titulo": "Repasar el concepto de función",
+            "descripcion": (
+                "Conviene reforzar la identificación de dominio, rango "
+                "y representación de funciones."
+            ),
+            "actividad": (
+                "Resolver ejercicios de identificación de funciones "
+                "y relacionar expresiones algebraicas con sus gráficas."
+            ),
+            "tipo": "Práctica de aplicación",
+            "duracion": "30 minutos",
+        },
+        {
+            "id": 4,
+            "curso": "Introducción a la Programación",
+            "codigo": "INF-102",
+            "tema": "Condicionales",
+            "nivel": "Seguimiento",
+            "color": "teal",
+            "resultado": 74,
+            "titulo": "Consolidar el uso de condicionales",
+            "descripcion": (
+                "Los resultados son favorables, aunque algunos conceptos "
+                "pueden beneficiarse de ejercicios adicionales."
+            ),
+            "actividad": (
+                "Plantear problemas cortos que utilicen estructuras "
+                "if, else y condiciones compuestas."
+            ),
+            "tipo": "Resolución de problemas",
+            "duracion": "20 minutos",
+        },
+    ]
+
+    contexto = {
+        "active": "recomendaciones",
+        "breadcrumb": "Recomendaciones",
+        "resumen": {
+            "total": len(recomendaciones),
+            "alta": 2,
+            "media": 1,
+            "seguimiento": 1,
+        },
+        "recomendaciones": recomendaciones,
+    }
+
+    return render(request, "docente/recomendaciones.html", contexto)

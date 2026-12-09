@@ -1,0 +1,114 @@
+{% extends "docente/base_docente.html" %}
+
+{% block page_title %}Recomendaciones{% endblock %}
+
+{% block teacher_content %}
+
+<div class="welcome-row">
+    <div>
+        <span class="eyebrow">APOYO PEDAGÓGICO</span>
+        <h1>Recomendaciones</h1>
+        <p class="muted">
+            Revisa propuestas de actividades para reforzar los temas que requieren atención.
+        </p>
+    </div>
+    <div class="date-pill">✧ &nbsp; Sugerencias orientativas</div>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-icon stat-blue">✧</div>
+        <span class="stat-label">Recomendaciones</span>
+        <strong>{{ resumen.total }}</strong>
+        <small>Propuestas disponibles</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-coral">!</div>
+        <span class="stat-label">Prioridad alta</span>
+        <strong>{{ resumen.alta }}</strong>
+        <small>Requieren revisión</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-blue">◷</div>
+        <span class="stat-label">Prioridad media</span>
+        <strong>{{ resumen.media }}</strong>
+        <small>Refuerzo sugerido</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-teal">✓</div>
+        <span class="stat-label">En seguimiento</span>
+        <strong>{{ resumen.seguimiento }}</strong>
+        <small>Consolidar conocimientos</small>
+    </article>
+</div>
+
+<div class="recommendations-intro">
+    <div>
+        <h2>Propuestas de refuerzo</h2>
+        <p class="muted">
+            Las sugerencias se relacionan con los resultados agregados de los diagnósticos.
+        </p>
+    </div>
+    <span class="mini-tag">Revisión docente</span>
+</div>
+
+<div class="recommendation-list">
+    {% for recomendacion in recomendaciones %}
+        <article class="panel recommendation-card">
+            <div class="recommendation-card-header">
+                <div>
+                    <span class="eyebrow">
+                        {{ recomendacion.codigo }} · {{ recomendacion.curso }}
+                    </span>
+                    <h2>{{ recomendacion.titulo }}</h2>
+                </div>
+
+                <span class="status-pill status-{{ recomendacion.color }}">
+                    {{ recomendacion.nivel }}
+                </span>
+            </div>
+
+            <div class="recommendation-topic">
+                <span class="mini-tag">{{ recomendacion.tema }}</span>
+                <span class="recommendation-result">
+                    {{ recomendacion.resultado }}% de respuestas correctas
+                </span>
+            </div>
+
+            <p class="muted">{{ recomendacion.descripcion }}</p>
+
+            <div class="recommendation-activity">
+                <span class="recommendation-activity-icon">✧</span>
+                <div>
+                    <strong>Actividad sugerida</strong>
+                    <p>{{ recomendacion.actividad }}</p>
+                </div>
+            </div>
+
+            <div class="recommendation-meta">
+                <span><strong>Tipo:</strong> {{ recomendacion.tipo }}</span>
+                <span><strong>Duración estimada:</strong> {{ recomendacion.duracion }}</span>
+            </div>
+        </article>
+    {% empty %}
+        <div class="panel">
+            <p class="muted">No hay recomendaciones disponibles.</p>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="recommendation-note">
+    <span>ⓘ</span>
+    <div>
+        <strong>El docente conserva el control de las decisiones</strong>
+        <p>
+            Estas propuestas son orientativas. Puedes revisarlas, adaptarlas o descartarlas
+            según el contexto de tu curso y las necesidades de tus estudiantes.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

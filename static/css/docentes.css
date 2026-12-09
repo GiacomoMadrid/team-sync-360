@@ -1,0 +1,365 @@
+
+/* =========================================
+   TEAMSYNC 360 - ESPACIO DEL DOCENTE
+   ========================================= */
+
+/* Cursos */
+
+.teacher-course-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.teacher-course-card {
+    min-width: 0;
+}
+
+.teacher-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.course-symbol {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.course-symbol-blue {
+    color: var(--blue);
+    background: var(--pale-blue);
+}
+
+.course-symbol-teal {
+    color: var(--teal);
+    background: var(--pale-teal);
+}
+
+.course-symbol-coral {
+    color: var(--coral);
+    background: #FAEFEB;
+}
+
+.teacher-course-card h2 {
+    margin: 7px 0;
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.teacher-course-card > .muted {
+    min-height: 42px;
+    line-height: 1.5;
+}
+
+.teacher-course-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.teacher-course-metrics div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.teacher-course-metrics strong {
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.teacher-course-metrics small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.teacher-card-progress {
+    margin-bottom: 15px;
+}
+
+.teacher-card-progress .topic-top {
+    margin-bottom: 9px;
+}
+
+.teacher-card-progress .topic-top span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.course-attention {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.attention-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+}
+
+.attention-blue {
+    background: var(--blue);
+}
+
+.attention-teal {
+    background: var(--teal);
+}
+
+.attention-coral {
+    background: var(--coral);
+}
+
+.teacher-card-footer {
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Diagnósticos */
+
+.diagnostic-course-list,
+.recommendation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.diagnostic-course {
+    min-width: 0;
+}
+
+.diagnostic-course-header,
+.recommendation-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.diagnostic-course-header h2,
+.recommendation-card-header h2 {
+    margin: 6px 0;
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.diagnostic-course-header .muted {
+    margin: 0;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-coral {
+    color: #A95743;
+    background: #FAEFEB;
+}
+
+.status-blue {
+    color: var(--blue);
+    background: var(--pale-blue);
+}
+
+.status-teal {
+    color: var(--teal);
+    background: var(--pale-teal);
+}
+
+.diagnostic-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+    padding: 17px;
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.diagnostic-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.diagnostic-summary strong {
+    color: var(--navy);
+    font-size: 24px;
+}
+
+.diagnostic-summary small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.diagnostic-topics-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.diagnostic-topics-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.diagnostic-course .topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.diagnostic-privacy-note {
+    margin-top: 20px;
+}
+
+/* Recomendaciones */
+
+.recommendations-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0 17px;
+}
+
+.recommendations-intro h2 {
+    margin: 0 0 5px;
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.recommendations-intro p {
+    margin: 0;
+}
+
+.recommendation-card {
+    min-width: 0;
+}
+
+.recommendation-topic {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.recommendation-result {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.recommendation-card > .muted {
+    line-height: 1.6;
+}
+
+.recommendation-activity {
+    display: flex;
+    gap: 13px;
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid #DDEBEA;
+    border-radius: 12px;
+    background: var(--pale-teal);
+}
+
+.recommendation-activity-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 9px;
+    color: var(--teal);
+    background: white;
+    font-size: 17px;
+}
+
+.recommendation-activity strong {
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.recommendation-activity p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.recommendation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.recommendation-meta strong {
+    color: var(--navy-2);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .teacher-course-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .diagnostic-course-header,
+    .recommendation-card-header {
+        flex-direction: column;
+    }
+
+    .recommendations-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .diagnostic-summary {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .diagnostic-summary strong {
+        font-size: 21px;
+    }
+
+    .teacher-course-metrics {
+        gap: 5px;
+    }
+
+    .teacher-course-metrics strong {
+        font-size: 18px;
+    }
+}
