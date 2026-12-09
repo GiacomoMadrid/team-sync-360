@@ -1,0 +1,88 @@
+{% extends "estudiante/base_estudiante.html" %}
+{% block page_title %}Mis equipos{% endblock %}
+{% block student_content %}
+<div class="welcome-row">
+    <div>
+        <span class="eyebrow">COLABORACIÓN ACADÉMICA</span>
+        <h1>Mis equipos</h1>
+        <p class="muted">
+            Consulta tus equipos y revisa las propuestas de agrupamiento.
+        </p>
+    </div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Equipos y propuestas</h2>
+        <p class="muted">
+            Revisa la composición y los motivos de cada sugerencia.
+        </p>
+    </div>
+</div>
+
+<div class="team-list">
+    {% for equipo in equipos %}
+    <article class="panel team-card">
+        <div class="team-card-header">
+            <div>
+                <span class="eyebrow">{{ equipo.codigo }} · {{ equipo.curso }}</span>
+                <h2>{{ equipo.nombre }}</h2>
+            </div>
+            {% if equipo.tipo == "actual" %}
+            <span class="status-pill status-success">{{ equipo.estado }}</span>
+            {% else %}
+            <span class="status-pill">{{ equipo.estado }}</span>
+            {% endif %}
+        </div>
+
+        <p class="muted">{{ equipo.descripcion }}</p>
+
+        <div class="team-card-stats">
+            <div>
+                <strong>{{ equipo.integrantes }}</strong>
+                <small>Integrantes</small>
+            </div>
+            <div>
+                <strong>{{ equipo.compatibilidad }}%</strong>
+                <small>Compatibilidad estimada</small>
+            </div>
+        </div>
+
+        <div class="team-members">
+            <strong>Integrantes</strong>
+            <div class="member-list">
+                {% for miembro in equipo.miembros %}
+                <span class="member-chip">{{ miembro }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="team-reasons">
+            <strong>¿Por qué esta composición?</strong>
+            <ul>
+                {% for razon in equipo.razones %}
+                <li>{{ razon }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <a class="button button-primary"
+           href="{% url 'estudiante_detalle_equipo' equipo.id %}">
+            Ver equipo <span>→</span>
+        </a>
+    </article>
+    {% empty %}
+    <div class="panel">
+        <p class="muted">Todavía no tienes equipos asignados ni propuestas.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="panel profile-notice">
+    <p class="muted">
+        Las propuestas y porcentajes de compatibilidad son demostrativos.
+        En una versión funcional se calcularían a partir de las habilidades
+        y disponibilidades declaradas por los participantes.
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "estudiante/base_estudiante.html" %}
+{% block page_title %}Mis cursos{% endblock %}
+{% block student_content %}
+<div class="welcome-row">
+    <div>
+        <span class="eyebrow">TU ACTIVIDAD ACADÉMICA</span>
+        <h1>Mis cursos</h1>
+        <p class="muted">
+            Consulta tus cursos, avances y actividades académicas.
+        </p>
+    </div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Cursos inscritos</h2>
+        <p class="muted">Resumen de tus cursos del ciclo académico.</p>
+    </div>
+    <span class="status-pill">{{ cursos|length }} cursos</span>
+</div>
+
+<div class="course-cards">
+    {% for curso in cursos %}
+    <article class="panel course-card">
+        <div class="course-card-header">
+            <div class="course-symbol course-{{ curso.color }}">
+                {{ curso.nombre|slice:":1" }}
+            </div>
+            <span class="status-pill">{{ curso.estado }}</span>
+        </div>
+
+        <h2>{{ curso.nombre }}</h2>
+        <p class="muted">{{ curso.codigo }} · {{ curso.seccion }}</p>
+        <p>{{ curso.descripcion }}</p>
+
+        <div class="course-card-meta">
+            <span>{{ curso.docente }}</span>
+        </div>
+
+        <div class="progress-info">
+            <span class="muted">Progreso del curso</span>
+            <strong>{{ curso.progreso }}%</strong>
+        </div>
+        <div class="progress-track">
+            <span class="progress-{{ curso.color }}"
+                  style="width:{{ curso.progreso }}%">
+            </span>
+        </div>
+
+        <div class="course-card-footer">
+            <span>{{ curso.temas }} temas</span>
+            <span>{{ curso.tareas }} tareas</span>
+        </div>
+    </article>
+    {% empty %}
+    <div class="panel">
+        <p class="muted">No tienes cursos inscritos actualmente.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<section class="panel invitations-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Invitaciones pendientes</h2>
+            <p class="muted">Cursos a los que has sido invitado.</p>
+        </div>
+    </div>
+
+    {% for invitacion in invitaciones %}
+    <article class="invitation-row">
+        <div>
+            <strong>{{ invitacion.curso }}</strong>
+            <small>{{ invitacion.codigo }} · {{ invitacion.docente }}</small>
+        </div>
+        <span class="status-pill">Pendiente</span>
+    </article>
+    {% empty %}
+    <p class="muted">No tienes invitaciones pendientes.</p>
+    {% endfor %}
+</section>
+{% endblock %}

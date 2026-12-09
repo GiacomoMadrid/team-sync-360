@@ -1,0 +1,110 @@
+{% extends "estudiante/base_estudiante.html" %}
+{% block page_title %}{{ equipo.nombre }}{% endblock %}
+{% block student_content %}
+<div class="welcome-row">
+    <div>
+        <span class="eyebrow">
+            {{ equipo.codigo }} · {{ equipo.curso }}
+        </span>
+        <h1>{{ equipo.nombre }}</h1>
+        <p class="muted">{{ equipo.descripcion }}</p>
+    </div>
+    <a class="button button-secondary" href="{% url 'estudiante_equipos' %}">
+        ← Volver a mis equipos
+    </a>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-icon stat-blue">♧</div>
+        <span class="stat-label">Integrantes</span>
+        <strong>{{ equipo.miembros|length }}</strong>
+        <small>En el equipo</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-teal">◎</div>
+        <span class="stat-label">Compatibilidad</span>
+        <strong>{{ equipo.compatibilidad }}%</strong>
+        <small>Estimación demostrativa</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon stat-coral">✓</div>
+        <span class="stat-label">Tareas</span>
+        <strong>{{ equipo.tareas|length }}</strong>
+        <small>Registradas en el equipo</small>
+    </article>
+</div>
+
+<section class="panel team-detail-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Integrantes del equipo</h2>
+            <p class="muted">Personas que participan en el proyecto.</p>
+        </div>
+    </div>
+
+    <div class="team-member-list">
+        {% for miembro in equipo.miembros %}
+        <article class="team-member-row">
+            <div class="avatar avatar-{{ miembro.color }}">
+                {{ miembro.iniciales }}
+            </div>
+            <div>
+                <strong>{{ miembro.nombre }}</strong>
+                <small>{{ miembro.rol }}</small>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel team-detail-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Tablero de tareas</h2>
+            <p class="muted">
+                Consulta las responsabilidades y el avance del proyecto.
+            </p>
+        </div>
+        <span class="status-pill">{{ equipo.tareas|length }} tareas</span>
+    </div>
+
+    <div class="team-task-list">
+        {% for tarea in equipo.tareas %}
+        <article class="team-task-row">
+            <div class="task-status-icon task-status-{{ tarea.clase }}">
+                {% if tarea.clase == "done" %}
+                    ✓
+                {% elif tarea.clase == "progress" %}
+                    ◷
+                {% else %}
+                    ·
+                {% endif %}
+            </div>
+
+            <div class="team-task-info">
+                <strong>{{ tarea.titulo }}</strong>
+                <small>Responsable: {{ tarea.responsable }}</small>
+                <small>Fecha límite: {{ tarea.fecha }}</small>
+            </div>
+
+            <span class="task-status-label task-status-label-{{ tarea.clase }}">
+                {{ tarea.estado }}
+            </span>
+        </article>
+        {% empty %}
+        <p class="muted">Este equipo todavía no tiene tareas registradas.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="panel profile-notice">
+    <p class="muted">
+        La gestión de tareas es una interacción demostrativa. La creación,
+        edición y actualización de estados todavía no se persisten en la base
+        de datos.
+    </p>
+</div>
+{% endblock %}

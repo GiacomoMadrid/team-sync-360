@@ -1,0 +1,113 @@
+{% extends "estudiante/base_estudiante.html" %}
+{% block page_title %}Mi perfil{% endblock %}
+{% block student_content %}
+<div class="welcome-row">
+    <div>
+        <span class="eyebrow">TU INFORMACIÓN</span>
+        <h1>Mi perfil</h1>
+        <p class="muted">
+            Consulta tu información y conoce cómo se presenta tu perfil académico.
+        </p>
+    </div>
+</div>
+
+<div class="content-grid">
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Información personal</h2>
+                <p class="muted">Datos de tu cuenta.</p>
+            </div>
+        </div>
+
+        <div class="profile-summary">
+            <div class="avatar avatar-teal profile-avatar">
+                {{ request.user.nombres|default:request.user.email|slice:":1"|upper }}
+            </div>
+            <div>
+                <h2>{{ nombre_completo }}</h2>
+                <p class="muted">{{ request.user.email }}</p>
+                <span class="status-pill">Estudiante</span>
+            </div>
+        </div>
+
+        <div class="profile-details">
+            <div>
+                <span class="stat-label">Nombres</span>
+                <strong>{{ request.user.nombres|default:"No registrado" }}</strong>
+            </div>
+            <div>
+                <span class="stat-label">Apellido paterno</span>
+                <strong>{{ request.user.apellido_p|default:"No registrado" }}</strong>
+            </div>
+            <div>
+                <span class="stat-label">Apellido materno</span>
+                <strong>{{ request.user.apellido_m|default:"No registrado" }}</strong>
+            </div>
+            <div>
+                <span class="stat-label">Correo electrónico</span>
+                <strong>{{ request.user.email }}</strong>
+            </div>
+            <div>
+                <span class="stat-label">Celular</span>
+                <strong>{{ request.user.numero_celular|default:"No registrado" }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Mis habilidades</h2>
+                <p class="muted">Fortalezas declaradas para el trabajo colaborativo.</p>
+            </div>
+        </div>
+
+        <div class="skill-list">
+            {% for habilidad in habilidades %}
+            <div class="skill-row">
+                <div>
+                    <strong>{{ habilidad.nombre }}</strong>
+                    <span class="muted">{{ habilidad.nivel }}</span>
+                </div>
+                <span class="status-pill">{{ habilidad.nivel }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<section class="panel profile-availability">
+    <div class="panel-heading">
+        <div>
+            <h2>Disponibilidad semanal</h2>
+            <p class="muted">
+                Horarios referenciales para coordinar reuniones con tu equipo.
+            </p>
+        </div>
+    </div>
+
+    <div class="availability-list">
+        {% for dia in dias %}
+        <div class="availability-row">
+            <strong>{{ dia.nombre }}</strong>
+            <div class="availability-slots">
+                {% for bloque in dia.bloques %}
+                <span class="availability-slot">{{ bloque }}</span>
+                {% empty %}
+                <span class="muted">Sin disponibilidad registrada</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="panel profile-notice">
+    <p class="muted">
+        <strong>Nota:</strong> Las habilidades y los horarios mostrados son
+        información ficticia de demostración. La edición y persistencia de
+        estos datos se implementarán posteriormente.
+    </p>
+</div>
+{% endblock %}
