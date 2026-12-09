@@ -386,10 +386,7 @@ Ejecuta:
 docker compose exec web python scripts/seed_data.py
 ```
 
-Este comando creará el superusuario con las credenciales:
-
-**correo:** admin@admin.com
-**contraseña:** 1234
+Este comando creará el superusuario con las credenciales. Las credenciales serán mostradas por la consola (correo y contraseña).
 
 Para acceder al panel de administración de Django, ingresa al siguiente enlace (con el servicio levantado).
 
