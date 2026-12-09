@@ -246,7 +246,9 @@ def inicio_docente(request):
         return redirect("inicio_estudiante")
 
     contexto = {
-        "resumen": {"cursos": 3, "estudiantes": 86, "diagnosticos": 2, "alertas": 2},
+    "active": "inicio",
+    "breadcrumb": "Inicio",
+    "resumen": {"cursos": 3, "estudiantes": 86, "diagnosticos": 2, "alertas": 2},
         "cursos": [
             {"nombre": "Física I", "codigo": "FIS-101", "estudiantes": 32, "participacion": 84, "atencion": "Revisar vectores"},
             {"nombre": "Matemática Básica", "codigo": "MAT-100", "estudiantes": 28, "participacion": 76, "atencion": "Revisar funciones"},
